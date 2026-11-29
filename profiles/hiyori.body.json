@@ -58,19 +58,49 @@
     "asleepHeadDown": 20,
     "byFeeling": {
       "happy": {
-        "sway": 1.4
+        "sway": 1.4,
+        "lively": 1.4,
+        "tempo": 1.3
+      },
+      "smug": {
+        "tilt": 5,
+        "lively": 1.2
       },
       "deflated": {
         "headDown": 10,
-        "sway": 0.6
+        "sway": 0.6,
+        "lively": 0.6,
+        "tempo": 0.8
       },
       "sorry": {
-        "headDown": 7
+        "headDown": 7,
+        "lively": 0.7
       },
       "sulky": {
+        "turn": -14,
         "tilt": -5,
-        "headDown": 3
+        "headDown": 3,
+        "lively": 0.8
       }
+    },
+    "beats": {
+      "yaw": 14,
+      "pitch": 10,
+      "roll": 9
+    },
+    "glance": {
+      "yaw": [
+        12,
+        28
+      ],
+      "everySec": [
+        3,
+        8
+      ],
+      "chance": 0.6
+    },
+    "energy": {
+      "sway": 1.8
     }
   }
 }
