@@ -81,17 +81,12 @@
       "beat": 0.35
     },
     "whole": {
-      "pivot": 0.42,
       "headWidth": 0.136
     },
     "swing": {
       "neck": {
         "reach": 6.5,
         "centre": 5.5
-      },
-      "leanTo": {
-        "whole": 0.62,
-        "body": 1
       }
     }
   }
