@@ -49,11 +49,12 @@
       "poles": 3
     },
     "gaze": {
-      "saccade": 0.3,
+      "saccade": 0.12,
       "saccadeEverySec": [
         0.4,
         2
-      ]
+      ],
+      "contact": 0.8
     },
     "speaking": {
       "headGain": 20,
