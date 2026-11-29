@@ -118,7 +118,13 @@
     "arms": {
       "drift": 0.3,
       "everySec": 5,
-      "beat": 0.8
+      "beat": 0.4,
+      "chance": 0.35,
+      "minGapMs": 900,
+      "spring": {
+        "hz": 1.0,
+        "damping": 0.85
+      }
     },
     "shoulders": {
       "breath": 0.12,
