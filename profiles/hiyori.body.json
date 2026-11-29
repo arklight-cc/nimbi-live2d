@@ -84,9 +84,9 @@
       "headWidth": 0.136
     },
     "swing": {
-      "neck": {
-        "reach": 6.5,
-        "centre": 5.5
+      "lean": {
+        "reach": 2.9,
+        "centre": 2.5
       }
     }
   }
