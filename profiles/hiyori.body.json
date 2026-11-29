@@ -21,32 +21,6 @@
     }
   },
   "motion": {
-    "idle": {
-      "sway": 10,
-      "swaySec": 4,
-      "shift": 6,
-      "shiftEverySec": [
-        5,
-        12
-      ],
-      "head": 30,
-      "headEverySec": [
-        2,
-        4
-      ],
-      "headAxes": {
-        "yaw": 1,
-        "pitch": 0.35,
-        "roll": 0.8
-      },
-      "bodyAxes": {
-        "yaw": 1,
-        "pitch": 0.4,
-        "roll": 1
-      },
-      "fill": 1.5,
-      "poles": 3
-    },
     "gaze": {
       "saccade": 0.12,
       "saccadeEverySec": [
@@ -56,23 +30,23 @@
       "contact": 0.8
     },
     "speaking": {
-      "headGain": 20,
+      "headGain": 4,
       "nodAtBreaks": 0.6
     },
     "listening": {
-      "tilt": 12
+      "tilt": 8
     },
     "nod": {
-      "deg": 20,
+      "deg": 10,
       "ms": 450
     },
     "drowsyHeadDown": 15,
     "asleepHeadDown": 30,
     "byFeeling": {
       "happy": {
-        "sway": 1.4,
-        "lively": 1.4,
-        "tempo": 1.3
+        "sway": 1.2,
+        "lively": 1.3,
+        "tempo": 1.2
       },
       "smug": {
         "tilt": 5,
@@ -80,7 +54,7 @@
       },
       "deflated": {
         "headDown": 10,
-        "sway": 0.6,
+        "sway": 0.7,
         "lively": 0.6,
         "tempo": 0.8
       },
@@ -96,23 +70,20 @@
       }
     },
     "beats": {
-      "yaw": 30,
-      "pitch": 20,
-      "roll": 25
+      "yaw": 3,
+      "pitch": 4,
+      "roll": 3
     },
     "glance": {
       "yaw": [
-        20,
-        30
+        15,
+        25
       ],
       "everySec": [
         3,
         8
       ],
       "chance": 0.6
-    },
-    "energy": {
-      "sway": 1.8
     },
     "arms": {
       "drift": 0.3,
@@ -129,32 +100,45 @@
       "breath": 0.12,
       "beat": 0.35
     },
-    "whole": {
-      "roll": 0.2,
-      "x": 0.001,
-      "y": 0.002,
-      "bob": 0.015,
-      "speaking": 0.8,
-      "pivot": 0.72,
-      "dip": 0,
-      "step": {
-        "roll": 5,
-        "x": 0.03,
-        "everySec": [
-          1,
+    "pose": {
+      "everySec": {
+        "speaking": [
+          0.6,
+          1.5
+        ],
+        "listening": [
+          1.2,
           3
         ],
-        "spring": {
-          "hz": 0.7,
-          "damping": 0.85
-        }
+        "quiet": [
+          1.5,
+          4
+        ]
       },
-      "hop": 0.02,
-      "sag": 0.0008,
-      "hopSpring": {
-        "hz": 1.5,
-        "damping": 0.7
-      }
+      "moveSec": [
+        0.3,
+        0.6
+      ],
+      "head": {
+        "yaw": 14,
+        "pitch": 6,
+        "roll": 16
+      },
+      "quiet": 0.4,
+      "centre": 0.3,
+      "flip": 0.75,
+      "body": {
+        "yaw": 0.4,
+        "pitch": 0.3,
+        "roll": 0.45
+      },
+      "bodySlower": 1.5,
+      "drift": 0.8
+    },
+    "whole": {
+      "roll": 0.3,
+      "x": 0.0015,
+      "pivot": 0.72
     }
   }
 }
