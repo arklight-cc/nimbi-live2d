@@ -3,7 +3,7 @@
  * The model is built in (model/, put there by the build); the settings' "model" must be "built-in".
  * The token is after # so it is never sent to the server or kept in its log.
  */
-import { Body, firstPlacement, parseConfig, Stage, type ClientStatus, type StageHost } from '@arklight/nimbi-body';
+import { Body, parseConfig, type ClientStatus } from '@arklight/nimbi-body';
 import profile from '../profiles/hiyori.json';
 import { createLive2dEngine } from '../src/engine.ts';
 
@@ -26,9 +26,6 @@ async function main() {
   const status: Record<ClientStatus, string> = { connecting: 'connecting...', connected: '', refused: 'the window refused this token', closed: '' };
   const body = new Body(cfg, engine, { token, onStatus: (s, why) => say(s === 'refused' && why ? `refused: ${why}` : status[s]) });
   await body.start();
-  // on the desktop's stage (a window over the whole screen): she stands where she stood, clicks go through but on her
-  const host = (globalThis as unknown as { nimbiDesktop?: StageHost }).nimbiDesktop;
-  if (host) new Stage(engine, host, (await host.placement()) ?? firstPlacement(innerWidth, innerHeight), window);
   // for trying by hand in the console: nimbiBody.signals.apply({ name: 'body.feeling', data: { feeling: 'happy' } })
   (globalThis as unknown as { nimbiBody: Body }).nimbiBody = body;
 }
