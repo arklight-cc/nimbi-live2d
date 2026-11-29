@@ -11,7 +11,7 @@ const CORE = 'https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.
 const SAMPLES = { repo: 'Live2D/CubismWebSamples', ref: 'develop', dir: 'Samples/Resources/Hiyori' };
 
 async function get(url) {
-  const res = await fetch(url, { headers: { 'user-agent': 'nimbi-body-live2d fetch' } });
+  const res = await fetch(url, { headers: { 'user-agent': 'nimbi-live2d fetch' } });
   if (!res.ok) throw new Error(`${url}: ${res.status}`);
   return Buffer.from(await res.arrayBuffer());
 }

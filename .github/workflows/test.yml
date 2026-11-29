@@ -33,7 +33,7 @@ jobs:
           fi
       - uses: actions/checkout@v4
         with:
-          path: nimbi-body-live2d
+          path: nimbi-live2d
       - uses: actions/checkout@v4
         with:
           repository: arklight-cc/nimbi-body
@@ -46,7 +46,7 @@ jobs:
           path: nimbi-kernel
       - uses: pnpm/action-setup@v4
         with:
-          package_json_file: nimbi-body-live2d/package.json
+          package_json_file: nimbi-live2d/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -55,8 +55,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
         working-directory: nimbi-body
       - run: pnpm install --frozen-lockfile
-        working-directory: nimbi-body-live2d
+        working-directory: nimbi-live2d
       - run: pnpm typecheck
-        working-directory: nimbi-body-live2d
+        working-directory: nimbi-live2d
       - run: pnpm test
-        working-directory: nimbi-body-live2d
+        working-directory: nimbi-live2d

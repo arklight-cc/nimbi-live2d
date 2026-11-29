@@ -1,4 +1,4 @@
-# nimbi-body-live2d
+# nimbi-live2d
 
 The Live2D engine of nimbi's **Live2D edition**: Live2D's official Cubism Core through pixi-live2d-display
 (MIT) shows one built-in model, with its own idle motions, and lays the pose `nimbi-body` works out on top
