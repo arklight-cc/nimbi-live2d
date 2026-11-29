@@ -1,6 +1,6 @@
 /**
  * A pose (nimbi-body) as Live2D parameters, with the standard parameter names Cubism models use. Pure numbers,
- * so it is tested without Live2D. Turns are added on top of what the model's own idle motion does; the eyes,
+ * so it is tested without Live2D. Turns are added (on top of the model's idle motion, when one plays); the eyes,
  * mouth and breath are set (they are ours).
  *
  * Expressions are the model profile's: each name is a set of parameter values (a model without .exp3 files
@@ -11,6 +11,10 @@ import type { Pose } from '@arklight/nimbi-body';
 /** What goes with the built-in model: its file, idle motion group, framing, and expressions as parameter sets. */
 export interface ModelProfile {
   model: string;
+  /**
+   * The model's own idle motion group, played under the pose. Left out by default (2026-11-29, the owner: the
+   * same few recorded loops going round look stranger than movement with reasons; only the pose moves her).
+   */
   idle?: string;
   /** zoom: x the height that fits; top: where her head is, from the top (share of the height). */
   frame?: { zoom?: number; top?: number };

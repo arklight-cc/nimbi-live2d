@@ -1,7 +1,7 @@
 /**
  * The Live2D engine of the Live2D edition: Live2D's official Cubism Core (loaded by the page, never in this
- * repository) through pixi-live2d-display (MIT), showing one built-in model and no other. The model's own idle
- * motions play; the pose is laid on top every frame (src/params.ts).
+ * repository) through pixi-live2d-display (MIT), showing one built-in model and no other. The pose moves her
+ * every frame (src/params.ts); the model's own idle motions only when its profile names them.
  */
 import type { Engine, Pose } from '@arklight/nimbi-body';
 import * as PIXI from 'pixi.js';
@@ -52,7 +52,10 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
       app.stage.addChild(m);
       fit();
       app.renderer.on('resize', fit);
-      if (builtIn.profile.idle) void m.motion(builtIn.profile.idle);
+      // the model's own idle loops only when the profile asks; otherwise none start by themselves
+      const motions = m.internalModel.motionManager as unknown as { groups: { idle: string }; state: { shouldRequestIdleMotion(): boolean } };
+      if (builtIn.profile.idle) motions.groups.idle = builtIn.profile.idle;
+      else motions.state.shouldRequestIdleMotion = () => false;
     },
     expressions() {
       return Object.keys(builtIn.profile.expressions);
