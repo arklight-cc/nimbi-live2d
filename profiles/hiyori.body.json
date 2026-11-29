@@ -45,7 +45,8 @@
         "pitch": 1,
         "roll": 1
       },
-      "fill": 2.5
+      "fill": 1.5,
+      "poles": 3
     },
     "gaze": {
       "saccade": 0.3,
@@ -121,18 +122,6 @@
     "shoulders": {
       "breath": 0.5,
       "beat": 0.8
-    },
-    "face": {
-      "everySec": [
-        3,
-        6
-      ],
-      "chance": 0.8,
-      "holdSec": [
-        2.5,
-        5
-      ],
-      "keep": 0.12
     }
   }
 }
