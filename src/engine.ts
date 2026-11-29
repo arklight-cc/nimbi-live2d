@@ -1,0 +1,70 @@
+/**
+ * The Live2D engine of the Live2D edition: Live2D's official Cubism Core (loaded by the page, never in this
+ * repository) through pixi-live2d-display (MIT), showing one built-in model and no other. The model's own idle
+ * motions play; the pose is laid on top every frame (src/params.ts).
+ */
+import type { Engine, Pose } from '@arklight/nimbi-body';
+import * as PIXI from 'pixi.js';
+import { Live2DModel } from 'pixi-live2d-display/cubism4';
+import { checkBuiltIn, live2dParams, type ModelProfile } from './params.ts';
+
+export interface BuiltInModel {
+  /** Where the built-in model's .model3.json is served. */
+  url: string;
+  profile: ModelProfile;
+}
+
+export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel): Engine {
+  // pixi-live2d-display finds PIXI's ticker on window
+  (globalThis as unknown as { PIXI: typeof PIXI }).PIXI = PIXI;
+  Live2DModel.registerTicker(PIXI.Ticker);
+  const app = new PIXI.Application({ view: canvas, backgroundAlpha: 0, resizeTo: canvas.parentElement ?? window, antialias: true, autoDensity: true, resolution: globalThis.devicePixelRatio ?? 1 });
+  let model: Live2DModel | null = null;
+  let pose: Pose | null = null;
+
+  const fit = () => {
+    if (!model) return;
+    const f = builtIn.profile.frame ?? {};
+    const h = app.renderer.screen.height;
+    const w = app.renderer.screen.width;
+    const scale = (h / model.internalModel.originalHeight) * (f.zoom ?? 1);
+    model.scale.set(scale);
+    model.x = (w - model.internalModel.originalWidth * scale) / 2;
+    model.y = h * (f.top ?? 0);
+  };
+
+  return {
+    async load(asked) {
+      checkBuiltIn(asked, builtIn.url);
+      const m = await Live2DModel.from(builtIn.url, { autoInteract: false });
+      const internal = m.internalModel as unknown as { eyeBlink?: unknown; breath?: unknown; coreModel: { addParameterValueById(id: string, v: number): void; setParameterValueById(id: string, v: number, w?: number): void }; on(e: string, f: () => void): void };
+      // blinking and breathing are ours
+      internal.eyeBlink = undefined;
+      internal.on('beforeModelUpdate', () => {
+        if (!pose) return;
+        const p = live2dParams(pose, builtIn.profile);
+        for (const [id, v] of Object.entries(p.add)) internal.coreModel.addParameterValueById(id, v);
+        for (const [id, s] of Object.entries(p.set)) internal.coreModel.setParameterValueById(id, s.value, s.weight);
+        m.visible = p.visible;
+      });
+      if (model) app.stage.removeChild(model);
+      model = m;
+      app.stage.addChild(m);
+      fit();
+      app.renderer.on('resize', fit);
+      if (builtIn.profile.idle) void m.motion(builtIn.profile.idle);
+    },
+    expressions() {
+      return Object.keys(builtIn.profile.expressions);
+    },
+    update(p) {
+      // drawn by pixi's own ticker; the pose is laid on at the model's next update
+      pose = p;
+    },
+    dispose() {
+      model?.destroy();
+      model = null;
+      app.destroy(false);
+    },
+  };
+}

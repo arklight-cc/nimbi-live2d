@@ -1,0 +1,14 @@
+{
+  "model": "Hiyori.model3.json",
+  "idle": "Idle",
+  "frame": { "zoom": 1.9, "top": 0.02 },
+  "expressions": {
+    "neutral": {},
+    "happy": { "ParamEyeLSmile": 1, "ParamEyeRSmile": 1, "ParamMouthForm": 1, "ParamCheek": 0.4 },
+    "smug": { "ParamEyeLSmile": 0.6, "ParamEyeRSmile": 0.6, "ParamMouthForm": 0.6, "ParamBrowLY": 0.3, "ParamBrowRY": -0.2 },
+    "angry": { "ParamBrowLAngle": -1, "ParamBrowRAngle": -1, "ParamBrowLY": -0.5, "ParamBrowRY": -0.5, "ParamMouthForm": -1 },
+    "sad": { "ParamBrowLForm": -1, "ParamBrowRForm": -1, "ParamBrowLY": 0.4, "ParamBrowRY": 0.4, "ParamMouthForm": -0.6 },
+    "surprised": { "ParamBrowLY": 1, "ParamBrowRY": 1, "ParamEyeLOpen": 1.2, "ParamEyeROpen": 1.2 },
+    "shy": { "ParamCheek": 1, "ParamMouthForm": 0.3, "ParamEyeLSmile": 0.3, "ParamEyeRSmile": 0.3 }
+  }
+}
