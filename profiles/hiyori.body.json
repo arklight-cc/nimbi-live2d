@@ -23,39 +23,39 @@
   },
   "motion": {
     "idle": {
-      "sway": 5,
+      "sway": 10,
       "swaySec": 4,
-      "shift": 4,
+      "shift": 6,
       "shiftEverySec": [
-        6,
-        14
+        5,
+        12
       ],
-      "head": 14,
+      "head": 30,
       "headEverySec": [
         2,
         4
       ]
     },
     "gaze": {
-      "saccade": 0.18,
+      "saccade": 0.3,
       "saccadeEverySec": [
         0.4,
         2
       ]
     },
     "speaking": {
-      "headGain": 12,
+      "headGain": 20,
       "nodAtBreaks": 0.6
     },
     "listening": {
-      "tilt": 6
+      "tilt": 12
     },
     "nod": {
-      "deg": 12,
+      "deg": 20,
       "ms": 450
     },
-    "drowsyHeadDown": 10,
-    "asleepHeadDown": 20,
+    "drowsyHeadDown": 15,
+    "asleepHeadDown": 30,
     "byFeeling": {
       "happy": {
         "sway": 1.4,
@@ -84,14 +84,14 @@
       }
     },
     "beats": {
-      "yaw": 20,
-      "pitch": 12,
-      "roll": 14
+      "yaw": 30,
+      "pitch": 20,
+      "roll": 25
     },
     "glance": {
       "yaw": [
-        12,
-        28
+        20,
+        30
       ],
       "everySec": [
         3,
