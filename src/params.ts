@@ -42,13 +42,15 @@ export const onto = (v: number, r: ParamRange) => r.def + (v >= 0 ? v * (r.max -
 
 export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null): Live2dParams {
   const add: Record<string, number> = {
-    // AngleX: to her left is positive on screen right; AngleY: up is positive; AngleZ: tilt
+    // AngleX: to her left is positive (on screen right); AngleY: up is positive; AngleZ and BodyAngleZ: to her
+    // left (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30: they were the
+    // wrong way round, so the head and body tilted against the whole avatar)
     ParamAngleX: pose.head.yaw,
     ParamAngleY: -pose.head.pitch,
-    ParamAngleZ: -pose.head.roll,
+    ParamAngleZ: pose.head.roll,
     ParamBodyAngleX: pose.body.yaw,
     ParamBodyAngleY: -pose.body.pitch,
-    ParamBodyAngleZ: -pose.body.roll,
+    ParamBodyAngleZ: pose.body.roll,
   };
   const set: Live2dParams['set'] = {
     ParamEyeLOpen: { value: 1 - pose.eyesClosed, weight: 1 },

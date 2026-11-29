@@ -36,7 +36,7 @@ describe('a pose as Live2D parameters', () => {
 
   it('turns are added on the model\'s motion; down is AngleY negative', () => {
     const p = live2dParams(pose({ head: { yaw: 10, pitch: 5, roll: 3 }, body: { yaw: 1, pitch: 2, roll: 4 } }), profile);
-    expect(p.add).toEqual({ ParamAngleX: 10, ParamAngleY: -5, ParamAngleZ: -3, ParamBodyAngleX: 1, ParamBodyAngleY: -2, ParamBodyAngleZ: -4 });
+    expect(p.add).toEqual({ ParamAngleX: 10, ParamAngleY: -5, ParamAngleZ: 3, ParamBodyAngleX: 1, ParamBodyAngleY: -2, ParamBodyAngleZ: 4 });
   });
 
   it('eyes, gaze, mouth and breath are set', () => {
