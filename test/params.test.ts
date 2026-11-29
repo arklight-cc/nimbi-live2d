@@ -12,7 +12,7 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
   body: { yaw: 0, pitch: 0, roll: 0 },
   arms: { left: 0, right: 0 },
   shoulders: 0,
-  whole: { x: 0, y: 0, roll: 0 },
+  whole: { x: 0, y: 0, roll: 0, pivot: 1 },
   breath: 0,
   state: 'awake',
   listening: false,

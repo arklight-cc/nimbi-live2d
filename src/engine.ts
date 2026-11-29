@@ -37,14 +37,15 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
     model.scale.set(scale);
     model.x = (w - model.internalModel.originalWidth * scale) / 2;
     model.y = h * (f.top ?? 0);
-    holder.pivot.set(w / 2, h);
     place();
   };
   /** The whole avatar where the pose says. */
   const place = () => {
     const h = app.renderer.screen.height;
-    const wh = pose?.whole ?? { x: 0, y: 0, roll: 0 };
-    holder.position.set(app.renderer.screen.width / 2 + wh.x * h, h + wh.y * h);
+    const w = app.renderer.screen.width;
+    const wh = pose?.whole ?? { x: 0, y: 0, roll: 0, pivot: 1 };
+    holder.pivot.set(w / 2, h * wh.pivot);
+    holder.position.set(w / 2 + wh.x * h, h * wh.pivot + wh.y * h);
     holder.rotation = (wh.roll * Math.PI) / 180;
   };
 
