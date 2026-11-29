@@ -3,7 +3,7 @@
  * repository) through pixi-live2d-display (MIT), showing one built-in model and no other. The pose moves her
  * every frame (src/params.ts); the model's own idle motions only when its profile names them.
  */
-import type { Engine, Pose } from '@arklight/nimbi-body';
+import type { Engine, Placement, Pose } from '@arklight/nimbi-body';
 import * as PIXI from 'pixi.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
 import { checkBuiltIn, live2dParams, type ModelProfile, type ParamRange } from './params.ts';
@@ -15,16 +15,27 @@ export interface BuiltInModel {
 }
 
 /** frame: the body's settings' framing, over the profile's. */
-export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }): Engine {
+export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }): Engine & Required<Pick<Engine, 'place' | 'hit'>> {
   // pixi-live2d-display finds PIXI's ticker on window
   (globalThis as unknown as { PIXI: typeof PIXI }).PIXI = PIXI;
   Live2DModel.registerTicker(PIXI.Ticker);
   const app = new PIXI.Application({ view: canvas, backgroundAlpha: 0, resizeTo: canvas.parentElement ?? window, antialias: true, autoDensity: true, resolution: globalThis.devicePixelRatio ?? 1 });
   let model: Live2DModel | null = null;
   let pose: Pose | null = null;
+  /** Where she stands when placed on a stage (then the canvas does not fit her). */
+  let placed: Placement | null = null;
+  /** Each drawable's bounds and opacity, for hit tests. */
+  let drawables: { count: () => number; bounds: (i: number) => { x: number; y: number; width: number; height: number }; opacity: (i: number) => number } | null = null;
 
   const fit = () => {
     if (!model) return;
+    if (placed) {
+      const scale = placed.height / model.internalModel.originalHeight;
+      model.scale.set(scale);
+      model.x = placed.x - (model.internalModel.originalWidth * scale) / 2;
+      model.y = placed.y;
+      return;
+    }
     const f = { ...builtIn.profile.frame, ...frame };
     const h = app.renderer.screen.height;
     const w = app.renderer.screen.width;
@@ -61,6 +72,8 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
       };
       // blinking and breathing are ours
       internal.eyeBlink = undefined;
+      const im = m.internalModel as unknown as { getDrawableIDs(): string[]; getDrawableBounds(i: number): { x: number; y: number; width: number; height: number }; coreModel: { getDrawableOpacity(i: number): number } };
+      drawables = { count: () => im.getDrawableIDs().length, bounds: (i) => im.getDrawableBounds(i), opacity: (i) => im.coreModel.getDrawableOpacity(i) };
       internal.on('beforeModelUpdate', () => {
         if (!pose) return;
         const p = live2dParams(pose, builtIn.profile, range);
@@ -80,6 +93,21 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
     },
     expressions() {
       return Object.keys(builtIn.profile.expressions);
+    },
+    place(p) {
+      placed = p;
+      fit();
+    },
+    hit(x, y) {
+      if (!model || !drawables || !model.visible) return false;
+      // into the model's own space, then: on any drawable that shows
+      const at = model.toModelPosition(new PIXI.Point(x, y));
+      for (let i = 0, n = drawables.count(); i < n; i++) {
+        if (drawables.opacity(i) < 0.1) continue;
+        const b = drawables.bounds(i);
+        if (at.x >= b.x && at.x <= b.x + b.width && at.y >= b.y && at.y <= b.y + b.height) return true;
+      }
+      return false;
     },
     update(p) {
       // drawn by pixi's own ticker; the pose is laid on at the model's next update
