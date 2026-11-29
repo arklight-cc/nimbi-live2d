@@ -128,6 +128,13 @@
     "shoulders": {
       "breath": 0.12,
       "beat": 0.35
+    },
+    "whole": {
+      "roll": 0.35,
+      "x": 0.003,
+      "y": 0.002,
+      "bob": 0.015,
+      "speaking": 0.8
     }
   }
 }

@@ -21,6 +21,9 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
   Live2DModel.registerTicker(PIXI.Ticker);
   const app = new PIXI.Application({ view: canvas, backgroundAlpha: 0, resizeTo: canvas.parentElement ?? window, antialias: true, autoDensity: true, resolution: globalThis.devicePixelRatio ?? 1 });
   let model: Live2DModel | null = null;
+  // holds the model: the whole avatar moves and tilts with it, about the bottom middle of the window
+  const holder = new PIXI.Container();
+  app.stage.addChild(holder);
   let pose: Pose | null = null;
   /** Each drawable's bounds and opacity, for hit tests. */
   let drawables: { count: () => number; bounds: (i: number) => { x: number; y: number; width: number; height: number }; opacity: (i: number) => number } | null = null;
@@ -34,6 +37,15 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
     model.scale.set(scale);
     model.x = (w - model.internalModel.originalWidth * scale) / 2;
     model.y = h * (f.top ?? 0);
+    holder.pivot.set(w / 2, h);
+    place();
+  };
+  /** The whole avatar where the pose says. */
+  const place = () => {
+    const h = app.renderer.screen.height;
+    const wh = pose?.whole ?? { x: 0, y: 0, roll: 0 };
+    holder.position.set(app.renderer.screen.width / 2 + wh.x * h, h + wh.y * h);
+    holder.rotation = (wh.roll * Math.PI) / 180;
   };
 
   return {
@@ -71,10 +83,11 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
         for (const [id, v] of Object.entries(p.add)) internal.coreModel.addParameterValueById(id, v);
         for (const [id, s] of Object.entries(p.set)) internal.coreModel.setParameterValueById(id, s.value, s.weight);
         m.visible = p.visible;
+        place();
       });
-      if (model) app.stage.removeChild(model);
+      if (model) holder.removeChild(model);
       model = m;
-      app.stage.addChild(m);
+      holder.addChild(m);
       fit();
       app.renderer.on('resize', fit);
       // the model's own idle loops only when the profile asks; otherwise none start by themselves
