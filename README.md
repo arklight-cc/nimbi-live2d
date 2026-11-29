@@ -15,7 +15,8 @@ Live2D's files are never in this repository. `scripts/fetch.mjs` fetches them in
 - The built-in model, for now Momose Hiyori, Live2D's sample (Live2D's CubismWebSamples), under the Live2D
   Free Material License Agreement. Check its terms before shipping it.
 
-`profiles/hiyori.json` is ours: the model's file, its idle group, the framing, and its expressions as
+`profiles/hiyori.body.json` is the body's settings for her (feelings to her faces, and how she moves: larger
+than the defaults, since Live2D's angles are not degrees of a real neck). `profiles/hiyori.json` is ours too: the model's file, its idle group, the framing, and its expressions as
 parameter sets (`happy`, `smug`, `angry`, `sad`, `surprised`, `shy`).
 
 ## Trying it
@@ -26,6 +27,6 @@ pnpm page [folder]
 ```
 
 fetches, builds and serves the page on http://127.0.0.1:7470 with `body.json` from `folder` (default `data/`,
-kept out of git; `"model": "built-in"`). Open it with `#token=<a window token with observe>`, or start the
+kept out of git; `"model": "built-in"`; copy `profiles/hiyori.body.json` there). Open it with `#token=<a window token with observe>`, or start the
 server with `--token-from <.env file> <variable>` to give the page the token without typing it.
 In the console, `nimbiBody.signals.apply({ name: 'body.feeling', data: { feeling: 'happy' } })` tries a feeling.

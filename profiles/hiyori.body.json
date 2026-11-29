@@ -1,0 +1,76 @@
+{
+  "engine": "live2d",
+  "model": "built-in",
+  "neutral": "neutral",
+  "feelings": {
+    "smug": {
+      "expression": "smug"
+    },
+    "happy": {
+      "expression": "happy"
+    },
+    "deflated": {
+      "expression": "sad"
+    },
+    "sorry": {
+      "expression": "sad",
+      "weight": 0.6
+    },
+    "sulky": {
+      "expression": "angry",
+      "weight": 0.7
+    }
+  },
+  "motion": {
+    "idle": {
+      "sway": 4,
+      "swaySec": 4.5,
+      "shift": 4,
+      "shiftEverySec": [
+        5,
+        12
+      ],
+      "head": 6,
+      "headEverySec": [
+        1.2,
+        3.5
+      ]
+    },
+    "gaze": {
+      "saccade": 0.18,
+      "saccadeEverySec": [
+        0.4,
+        2
+      ]
+    },
+    "speaking": {
+      "headGain": 12,
+      "nodAtBreaks": 0.6
+    },
+    "listening": {
+      "tilt": 6
+    },
+    "nod": {
+      "deg": 12,
+      "ms": 450
+    },
+    "drowsyHeadDown": 10,
+    "asleepHeadDown": 20,
+    "byFeeling": {
+      "happy": {
+        "sway": 1.4
+      },
+      "deflated": {
+        "headDown": 10,
+        "sway": 0.6
+      },
+      "sorry": {
+        "headDown": 7
+      },
+      "sulky": {
+        "tilt": -5,
+        "headDown": 3
+      }
+    }
+  }
+}
