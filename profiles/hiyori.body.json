@@ -103,16 +103,16 @@
     "pose": {
       "everySec": {
         "speaking": [
-          0.5,
-          1.2
+          0.6,
+          1.4
         ],
         "listening": [
-          0.7,
-          1.5
-        ],
-        "quiet": [
           0.8,
           1.8
+        ],
+        "quiet": [
+          1,
+          2.4
         ]
       },
       "head": {
@@ -122,19 +122,19 @@
       },
       "quiet": 0.6,
       "centre": 0.3,
-      "flip": 0.75,
+      "flip": 0.3,
       "body": {
-        "yaw": 0.5,
-        "pitch": 0.4,
-        "roll": 0.6
+        "yaw": 0.4,
+        "pitch": 0.35,
+        "roll": 0.45
       },
       "drift": 2.5,
       "hz": 0.9,
       "bodyHz": 0.6
     },
     "whole": {
-      "roll": 0.4,
-      "x": 0.004,
+      "roll": 0.3,
+      "x": 0.0015,
       "pivot": 0.72
     }
   }
