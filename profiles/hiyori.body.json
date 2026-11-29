@@ -116,25 +116,25 @@
         ]
       },
       "head": {
-        "yaw": 14,
-        "pitch": 6,
-        "roll": 16
+        "yaw": 24,
+        "pitch": 8,
+        "roll": 26
       },
       "quiet": 0.6,
       "centre": 0.3,
       "flip": 0.75,
       "body": {
-        "yaw": 0.4,
-        "pitch": 0.3,
-        "roll": 0.45
+        "yaw": 0.5,
+        "pitch": 0.4,
+        "roll": 0.6
       },
-      "drift": 1.5,
+      "drift": 2.5,
       "hz": 0.9,
       "bodyHz": 0.6
     },
     "whole": {
-      "roll": 0.3,
-      "x": 0.0015,
+      "roll": 0.4,
+      "x": 0.004,
       "pivot": 0.72
     }
   }
