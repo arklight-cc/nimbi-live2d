@@ -45,5 +45,16 @@
       "ParamEyeLSmile": 0.3,
       "ParamEyeRSmile": 0.3
     }
+  },
+  "parts": {
+    "armLeft": [
+      "ParamArmLA"
+    ],
+    "armRight": [
+      "ParamArmRA"
+    ],
+    "shoulders": [
+      "ParamShoulder"
+    ]
   }
 }

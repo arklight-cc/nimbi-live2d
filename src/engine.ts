@@ -6,7 +6,7 @@
 import type { Engine, Pose } from '@arklight/nimbi-body';
 import * as PIXI from 'pixi.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
-import { checkBuiltIn, live2dParams, type ModelProfile } from './params.ts';
+import { checkBuiltIn, live2dParams, type ModelProfile, type ParamRange } from './params.ts';
 
 export interface BuiltInModel {
   /** Where the built-in model's .model3.json is served. */
@@ -14,7 +14,8 @@ export interface BuiltInModel {
   profile: ModelProfile;
 }
 
-export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel): Engine {
+/** frame: the body's settings' framing, over the profile's. */
+export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }): Engine {
   // pixi-live2d-display finds PIXI's ticker on window
   (globalThis as unknown as { PIXI: typeof PIXI }).PIXI = PIXI;
   Live2DModel.registerTicker(PIXI.Ticker);
@@ -24,7 +25,7 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
 
   const fit = () => {
     if (!model) return;
-    const f = builtIn.profile.frame ?? {};
+    const f = { ...builtIn.profile.frame, ...frame };
     const h = app.renderer.screen.height;
     const w = app.renderer.screen.width;
     const scale = (h / model.internalModel.originalHeight) * (f.zoom ?? 1);
@@ -37,12 +38,32 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
     async load(asked) {
       checkBuiltIn(asked, builtIn.url);
       const m = await Live2DModel.from(builtIn.url, { autoInteract: false });
-      const internal = m.internalModel as unknown as { eyeBlink?: unknown; breath?: unknown; coreModel: { addParameterValueById(id: string, v: number): void; setParameterValueById(id: string, v: number, w?: number): void }; on(e: string, f: () => void): void };
+      const internal = m.internalModel as unknown as {
+        eyeBlink?: unknown;
+        coreModel: {
+          addParameterValueById(id: string, v: number): void;
+          setParameterValueById(id: string, v: number, w?: number): void;
+          getParameterIndex(id: string): number;
+          getParameterMinimumValue(i: number): number;
+          getParameterMaximumValue(i: number): number;
+          getParameterDefaultValue(i: number): number;
+        };
+        on(e: string, f: () => void): void;
+      };
+      const ranges = new Map<string, ParamRange | null>();
+      const range = (id: string) => {
+        if (!ranges.has(id)) {
+          const i = internal.coreModel.getParameterIndex(id);
+          const c = internal.coreModel;
+          ranges.set(id, i >= 0 ? { min: c.getParameterMinimumValue(i), max: c.getParameterMaximumValue(i), def: c.getParameterDefaultValue(i) } : null);
+        }
+        return ranges.get(id)!;
+      };
       // blinking and breathing are ours
       internal.eyeBlink = undefined;
       internal.on('beforeModelUpdate', () => {
         if (!pose) return;
-        const p = live2dParams(pose, builtIn.profile);
+        const p = live2dParams(pose, builtIn.profile, range);
         for (const [id, v] of Object.entries(p.add)) internal.coreModel.addParameterValueById(id, v);
         for (const [id, s] of Object.entries(p.set)) internal.coreModel.setParameterValueById(id, s.value, s.weight);
         m.visible = p.visible;

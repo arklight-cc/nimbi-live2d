@@ -34,7 +34,18 @@
       "headEverySec": [
         2,
         4
-      ]
+      ],
+      "headAxes": {
+        "yaw": 1,
+        "pitch": 1,
+        "roll": 1
+      },
+      "bodyAxes": {
+        "yaw": 1,
+        "pitch": 1,
+        "roll": 1
+      },
+      "fill": 2.5
     },
     "gaze": {
       "saccade": 0.3,
@@ -101,6 +112,19 @@
     },
     "energy": {
       "sway": 1.8
+    },
+    "arms": {
+      "drift": 0.3,
+      "everySec": 5,
+      "beat": 0.8
+    },
+    "shoulders": {
+      "breath": 0.5,
+      "beat": 0.8
     }
+  },
+  "frame": {
+    "zoom": 1.9,
+    "top": 0.01
   }
 }

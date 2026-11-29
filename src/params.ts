@@ -19,7 +19,15 @@ export interface ModelProfile {
   /** zoom: x the height that fits; top: where her head is, from the top (share of the height). */
   frame?: { zoom?: number; top?: number };
   expressions: Record<string, Record<string, number>>;
+  /**
+   * The model's own parameters for the pose's arms (-1 to 1) and shoulders (0 to 1), each mapped onto that
+   * parameter's own range from its default (so any model's arms work without numbers here).
+   */
+  parts?: { armLeft?: string[]; armRight?: string[]; shoulders?: string[] };
 }
+
+/** A parameter's range: its least, most and default value (from the model). */
+export type ParamRange = { min: number; max: number; def: number };
 
 export interface Live2dParams {
   /** Added to the model's own values (its motions). */
@@ -29,7 +37,10 @@ export interface Live2dParams {
   visible: boolean;
 }
 
-export function live2dParams(pose: Pose, profile: ModelProfile): Live2dParams {
+/** -1 to 1 onto a parameter's range: 0 its default, 1 its most, -1 its least. */
+export const onto = (v: number, r: ParamRange) => r.def + (v >= 0 ? v * (r.max - r.def) : v * (r.def - r.min));
+
+export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null): Live2dParams {
   const add: Record<string, number> = {
     // AngleX: to her left is positive on screen right; AngleY: up is positive; AngleZ: tilt
     ParamAngleX: pose.head.yaw,
@@ -47,6 +58,16 @@ export function live2dParams(pose: Pose, profile: ModelProfile): Live2dParams {
     ParamMouthOpenY: { value: pose.mouth, weight: 1 },
     ParamBreath: { value: pose.breath, weight: 1 },
   };
+  // arms and shoulders, onto the model's own parameters
+  const part = (ids: string[] | undefined, v: number) => {
+    for (const id of ids ?? []) {
+      const r = range(id);
+      if (r) set[id] = { value: onto(v, r), weight: 1 };
+    }
+  };
+  part(profile.parts?.armLeft, pose.arms.left);
+  part(profile.parts?.armRight, pose.arms.right);
+  part(profile.parts?.shoulders, pose.shoulders);
   // each expression the pose names, by its weight (two during a change: their weighted mean); an expression's
   // eye opening scales ours, so blinks go on
   const sums: Record<string, { vw: number; w: number }> = {};

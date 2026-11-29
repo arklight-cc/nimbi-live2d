@@ -1,7 +1,7 @@
 import type { Pose } from '@arklight/nimbi-body';
 import { describe, expect, it } from 'vitest';
 import profile from '../profiles/hiyori.json';
-import { checkBuiltIn, live2dParams } from '../src/params.ts';
+import { checkBuiltIn, live2dParams, onto, type ParamRange } from '../src/params.ts';
 
 const pose = (p: Partial<Pose> = {}): Pose => ({
   mouth: 0,
@@ -10,6 +10,8 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
   gaze: { x: 0, y: 0 },
   head: { yaw: 0, pitch: 0, roll: 0 },
   body: { yaw: 0, pitch: 0, roll: 0 },
+  arms: { left: 0, right: 0 },
+  shoulders: 0,
   breath: 0,
   state: 'awake',
   listening: false,
@@ -20,6 +22,17 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
 });
 
 describe('a pose as Live2D parameters', () => {
+  it('arms and shoulders onto the model’s own ranges, from their defaults', () => {
+    const ranges: Record<string, ParamRange> = { ParamArmLA: { min: -10, max: 10, def: 0 }, ParamArmRA: { min: -10, max: 10, def: 0 }, ParamShoulder: { min: -1, max: 1, def: 0 } };
+    const p = live2dParams(pose({ arms: { left: 1, right: -0.5 }, shoulders: 0.5 }), profile, (id) => ranges[id] ?? null);
+    expect(p.set.ParamArmLA).toEqual({ value: 10, weight: 1 });
+    expect(p.set.ParamArmRA).toEqual({ value: -5, weight: 1 });
+    expect(p.set.ParamShoulder).toEqual({ value: 0.5, weight: 1 });
+    expect(onto(0, { min: 2, max: 8, def: 5 })).toBe(5);
+    // no range known (a model without the parameter): left alone
+    expect(live2dParams(pose({ arms: { left: 1, right: 1 } }), profile).set.ParamArmLA).toBeUndefined();
+  });
+
   it('turns are added on the model\'s motion; down is AngleY negative', () => {
     const p = live2dParams(pose({ head: { yaw: 10, pitch: 5, roll: 3 }, body: { yaw: 1, pitch: 2, roll: 4 } }), profile);
     expect(p.add).toEqual({ ParamAngleX: 10, ParamAngleY: -5, ParamAngleZ: -3, ParamBodyAngleX: 1, ParamBodyAngleY: -2, ParamBodyAngleZ: -4 });
