@@ -10,40 +10,56 @@
       "ParamEyeLSmile": 1,
       "ParamEyeRSmile": 1,
       "ParamMouthForm": 1,
-      "ParamCheek": 0.4
+      "ParamCheek": 0.6,
+      "ParamBrowLY": 0.4,
+      "ParamBrowRY": 0.4
     },
     "smug": {
-      "ParamEyeLSmile": 0.6,
-      "ParamEyeRSmile": 0.6,
-      "ParamMouthForm": 0.6,
-      "ParamBrowLY": 0.3,
-      "ParamBrowRY": -0.2
+      "ParamEyeLSmile": 0.9,
+      "ParamEyeRSmile": 0.5,
+      "ParamMouthForm": 1,
+      "ParamBrowLY": 0.6,
+      "ParamBrowRY": -0.5,
+      "ParamBrowLAngle": 0.5,
+      "ParamBrowRAngle": -0.3,
+      "ParamCheek": 0.2
     },
     "angry": {
       "ParamBrowLAngle": -1,
       "ParamBrowRAngle": -1,
-      "ParamBrowLY": -0.5,
-      "ParamBrowRY": -0.5,
-      "ParamMouthForm": -1
+      "ParamBrowLY": -1,
+      "ParamBrowRY": -1,
+      "ParamBrowLForm": -1,
+      "ParamBrowRForm": -1,
+      "ParamMouthForm": -1,
+      "ParamEyeLOpen": 0.8,
+      "ParamEyeROpen": 0.8
     },
     "sad": {
       "ParamBrowLForm": -1,
       "ParamBrowRForm": -1,
-      "ParamBrowLY": 0.4,
-      "ParamBrowRY": 0.4,
-      "ParamMouthForm": -0.6
+      "ParamBrowLAngle": 0.8,
+      "ParamBrowRAngle": 0.8,
+      "ParamBrowLY": 0.5,
+      "ParamBrowRY": 0.5,
+      "ParamMouthForm": -1,
+      "ParamEyeLOpen": 0.8,
+      "ParamEyeROpen": 0.8
     },
     "surprised": {
       "ParamBrowLY": 1,
       "ParamBrowRY": 1,
-      "ParamEyeLOpen": 1.2,
-      "ParamEyeROpen": 1.2
+      "ParamEyeLOpen": 1.3,
+      "ParamEyeROpen": 1.3,
+      "ParamMouthForm": -0.3
     },
     "shy": {
       "ParamCheek": 1,
-      "ParamMouthForm": 0.3,
-      "ParamEyeLSmile": 0.3,
-      "ParamEyeRSmile": 0.3
+      "ParamMouthForm": 0.4,
+      "ParamEyeLSmile": 0.5,
+      "ParamEyeRSmile": 0.5,
+      "ParamBrowLForm": -0.4,
+      "ParamBrowRForm": -0.4
     }
   },
   "parts": {

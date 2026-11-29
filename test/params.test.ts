@@ -48,12 +48,12 @@ describe('a pose as Live2D parameters', () => {
 
   it('an expression is its parameter set by weight; during a change the mean of the two', () => {
     expect(live2dParams(pose({ expressions: { happy: 1 } }), profile).set.ParamMouthForm).toEqual({ value: 1, weight: 1 });
-    expect(live2dParams(pose({ expressions: { happy: 0.5 } }), profile).set.ParamCheek).toEqual({ value: 0.4, weight: 0.5 });
+    expect(live2dParams(pose({ expressions: { happy: 0.5 } }), profile).set.ParamCheek).toEqual({ value: 0.6, weight: 0.5 });
     expect(live2dParams(pose({ expressions: { happy: 0.5, angry: 0.5 } }), profile).set.ParamMouthForm).toEqual({ value: 0, weight: 1 });
   });
 
   it('a surprised face opens the eyes wider, and blinks still close them', () => {
-    expect(live2dParams(pose({ expressions: { surprised: 1 } }), profile).set.ParamEyeLOpen!.value).toBeCloseTo(1.2);
+    expect(live2dParams(pose({ expressions: { surprised: 1 } }), profile).set.ParamEyeLOpen!.value).toBeCloseTo(1.3);
     expect(live2dParams(pose({ expressions: { surprised: 1 }, eyesClosed: 1 }), profile).set.ParamEyeLOpen!.value).toBe(0);
   });
 
