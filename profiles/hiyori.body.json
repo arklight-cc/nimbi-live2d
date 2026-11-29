@@ -121,6 +121,18 @@
     "shoulders": {
       "breath": 0.5,
       "beat": 0.8
+    },
+    "face": {
+      "everySec": [
+        3,
+        6
+      ],
+      "chance": 0.8,
+      "holdSec": [
+        2.5,
+        5
+      ],
+      "keep": 0.12
     }
   }
 }
