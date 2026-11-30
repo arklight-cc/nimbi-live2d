@@ -7,6 +7,8 @@
   "expressions": {
     "neutral": {},
     "happy": {
+      "ParamEyeLOpen": 0.6,
+      "ParamEyeROpen": 0.6,
       "ParamEyeLSmile": 1,
       "ParamEyeRSmile": 1,
       "ParamMouthForm": 1,
