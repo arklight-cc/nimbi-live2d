@@ -34,7 +34,9 @@
       ],
       "closeMs": 60,
       "holdMs": 40,
-      "openMs": 100
+      "openMs": 100,
+      "withTurn": 0,
+      "turnDeg": 5
     },
     "breath": {
       "perMinute": 15,
@@ -118,6 +120,16 @@
       "asleep": {
         "size": 0.3,
         "slow": 1.5
+      },
+      "overshoot": 0,
+      "settleSec": 0.3,
+      "follow": {
+        "sec": 0,
+        "yaw": 0
+      },
+      "drift": {
+        "deg": 0,
+        "sec": 25
       }
     },
     "gaze": {
@@ -191,6 +203,12 @@
         "headDown": 3,
         "lively": 0.8
       }
+    },
+    "accent": {
+      "chance": 0,
+      "nodDeg": 2.5,
+      "ms": 350,
+      "minGapMs": 600
     }
   }
 }
