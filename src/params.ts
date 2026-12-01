@@ -40,17 +40,31 @@ export interface Live2dParams {
 /** -1 to 1 onto a parameter's range: 0 its default, 1 its most, -1 its least. */
 export const onto = (v: number, r: ParamRange) => r.def + (v >= 0 ? v * (r.max - r.def) : v * (r.def - r.min));
 
+/**
+ * Towards a turn's limit softly: as it is up to `knee` of the way, then easing into the limit (no flat stop where
+ * the model would clamp it). Without a range, as it is.
+ */
+export const soft = (v: number, r: ParamRange | null, knee = 0.6): number => {
+  if (!r) return v;
+  const lim = v >= 0 ? r.max - r.def : r.def - r.min;
+  const a = Math.abs(v);
+  if (lim <= 0 || a <= knee * lim) return v;
+  const k = knee * lim;
+  return Math.sign(v) * (k + (lim - k) * Math.tanh((a - k) / (lim - k)));
+};
+
 export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null): Live2dParams {
   const add: Record<string, number> = {
     // AngleX: to her left is positive (on screen right); AngleY: up is positive; AngleZ and BodyAngleZ: to her
     // left (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30: they were the
     // wrong way round, so the head and body tilted against the whole avatar)
-    ParamAngleX: pose.head.yaw,
-    ParamAngleY: -pose.head.pitch,
-    ParamAngleZ: pose.head.roll,
-    ParamBodyAngleX: pose.body.yaw,
-    ParamBodyAngleY: -pose.body.pitch,
-    ParamBodyAngleZ: pose.body.roll,
+    // (each eased into the model's limit, not stopped flat at it)
+    ParamAngleX: soft(pose.head.yaw, range('ParamAngleX')),
+    ParamAngleY: soft(-pose.head.pitch, range('ParamAngleY')),
+    ParamAngleZ: soft(pose.head.roll, range('ParamAngleZ')),
+    ParamBodyAngleX: soft(pose.body.yaw, range('ParamBodyAngleX')),
+    ParamBodyAngleY: soft(-pose.body.pitch, range('ParamBodyAngleY')),
+    ParamBodyAngleZ: soft(pose.body.roll, range('ParamBodyAngleZ')),
   };
   const set: Live2dParams['set'] = {
     ParamEyeLOpen: { value: 1 - pose.eyesClosed, weight: 1 },

@@ -1,7 +1,7 @@
 import type { Pose } from '@arklight/nimbi-body';
 import { describe, expect, it } from 'vitest';
 import profile from '../profiles/hiyori.json';
-import { checkBuiltIn, live2dParams, onto, type ParamRange } from '../src/params.ts';
+import { checkBuiltIn, soft, live2dParams, onto, type ParamRange } from '../src/params.ts';
 
 const pose = (p: Partial<Pose> = {}): Pose => ({
   mouth: 0,
@@ -20,6 +20,23 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
   thinking: false,
   visible: true,
   ...p,
+});
+
+describe('soft limits', () => {
+  it('a turn eases into the model limit instead of stopping flat at it', () => {
+    const r = { min: -10, max: 10, def: 0 };
+    expect(soft(4, r)).toBe(4); // well inside: as it is
+    expect(soft(-6, r)).toBe(-6);
+    expect(soft(9, r)).toBeGreaterThan(8);
+    expect(soft(9, r)).toBeLessThan(9);
+    expect(soft(30, r)).toBeLessThan(10);
+    expect(soft(30, r)).toBeGreaterThan(9.9);
+    expect(soft(-30, r)).toBeGreaterThan(-10);
+    // always rising: no flat part
+    const vs = Array.from({ length: 200 }, (_, i) => soft(i * 0.1, r));
+    expect(vs.slice(1).every((v, i) => v > vs[i]!)).toBe(true);
+    expect(soft(50, null)).toBe(50);
+  });
 });
 
 describe('a pose as Live2D parameters', () => {

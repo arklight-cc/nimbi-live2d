@@ -87,6 +87,13 @@
       "lean": {
         "reach": 2.9,
         "centre": 2.5
+      },
+      "leanTo": {
+        "whole": 0.4,
+        "body": 1.45
+      },
+      "follow": {
+        "yaw": 0.95
       }
     }
   }
