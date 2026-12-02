@@ -24,7 +24,45 @@ export interface ModelProfile {
    * parameter's own range from its default (so any model's arms work without numbers here).
    */
   parts?: { armLeft?: string[]; armRight?: string[]; shoulders?: string[] };
+  /**
+   * Which of the model's parameters each part of the pose moves: its id, and `scale` (-1: the other way round).
+   * Left out: Live2D's standard parameter ids (`STANDARD`), which most models use.
+   */
+  params?: Partial<Record<PoseChannel, ParamRef>>;
 }
+
+/** A model parameter: its id, or { id, scale }. */
+export type ParamRef = string | { id: string; scale?: number };
+
+/** The parts of the pose that move one parameter each. */
+export type PoseChannel = 'headYaw' | 'headPitch' | 'headRoll' | 'bodyYaw' | 'bodyPitch' | 'bodyRoll' | 'eyeLOpen' | 'eyeROpen' | 'gazeX' | 'gazeY' | 'mouth' | 'breath';
+
+/**
+ * Live2D's standard parameter ids (Cubism Editor's own, used by most models). AngleX: to her left is positive (on
+ * screen right); AngleY: up is positive (the pose's pitch is down, so -1); AngleZ and BodyAngleZ: to her left
+ * (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30).
+ */
+export const STANDARD: Record<PoseChannel, { id: string; scale: number }> = {
+  headYaw: { id: 'ParamAngleX', scale: 1 },
+  headPitch: { id: 'ParamAngleY', scale: -1 },
+  headRoll: { id: 'ParamAngleZ', scale: 1 },
+  bodyYaw: { id: 'ParamBodyAngleX', scale: 1 },
+  bodyPitch: { id: 'ParamBodyAngleY', scale: -1 },
+  bodyRoll: { id: 'ParamBodyAngleZ', scale: 1 },
+  eyeLOpen: { id: 'ParamEyeLOpen', scale: 1 },
+  eyeROpen: { id: 'ParamEyeROpen', scale: 1 },
+  gazeX: { id: 'ParamEyeBallX', scale: 1 },
+  gazeY: { id: 'ParamEyeBallY', scale: 1 },
+  mouth: { id: 'ParamMouthOpenY', scale: 1 },
+  breath: { id: 'ParamBreath', scale: 1 },
+};
+
+/** A pose part's parameter, from the profile or the standard one. */
+export const paramOf = (profile: ModelProfile, ch: PoseChannel): { id: string; scale: number } => {
+  const r = profile.params?.[ch];
+  if (r === undefined) return STANDARD[ch];
+  return typeof r === 'string' ? { id: r, scale: 1 } : { id: r.id, scale: r.scale ?? 1 };
+};
 
 /** A parameter's range: its least, most and default value (from the model). */
 export type ParamRange = { min: number; max: number; def: number };
@@ -65,26 +103,32 @@ export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: stri
     if (lim <= 0) return v;
     return Math.sign(v) * lim * formula(softLimit.curve)(Math.abs(v) / lim);
   };
-  const add: Record<string, number> = {
-    // AngleX: to her left is positive (on screen right); AngleY: up is positive; AngleZ and BodyAngleZ: to her
-    // left (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30: they were the
-    // wrong way round, so the head and body tilted against the whole avatar)
-    // (eased into the model's limit when the settings ask, not stopped flat at it)
-    ParamAngleX: turn(pose.head.yaw, 'ParamAngleX'),
-    ParamAngleY: turn(-pose.head.pitch, 'ParamAngleY'),
-    ParamAngleZ: turn(pose.head.roll, 'ParamAngleZ'),
-    ParamBodyAngleX: turn(pose.body.yaw, 'ParamBodyAngleX'),
-    ParamBodyAngleY: turn(-pose.body.pitch, 'ParamBodyAngleY'),
-    ParamBodyAngleZ: turn(pose.body.roll, 'ParamBodyAngleZ'),
+  // the turns, onto the profile's parameters (eased into the model's limit when the settings ask)
+  const add: Record<string, number> = {};
+  const turns: [PoseChannel, number][] = [
+    ['headYaw', pose.head.yaw],
+    ['headPitch', pose.head.pitch],
+    ['headRoll', pose.head.roll],
+    ['bodyYaw', pose.body.yaw],
+    ['bodyPitch', pose.body.pitch],
+    ['bodyRoll', pose.body.roll],
+  ];
+  for (const [ch, v] of turns) {
+    const p = paramOf(profile, ch);
+    add[p.id] = turn(p.scale * v, p.id);
+  }
+  const set: Live2dParams['set'] = {};
+  const put = (ch: PoseChannel, v: number) => {
+    const p = paramOf(profile, ch);
+    set[p.id] = { value: p.scale * v, weight: 1 };
   };
-  const set: Live2dParams['set'] = {
-    ParamEyeLOpen: { value: 1 - pose.eyesClosed, weight: 1 },
-    ParamEyeROpen: { value: 1 - pose.eyesClosed, weight: 1 },
-    ParamEyeBallX: { value: pose.gaze.x, weight: 1 },
-    ParamEyeBallY: { value: pose.gaze.y, weight: 1 },
-    ParamMouthOpenY: { value: pose.mouth, weight: 1 },
-    ParamBreath: { value: pose.breath, weight: 1 },
-  };
+  put('eyeLOpen', 1 - pose.eyesClosed);
+  put('eyeROpen', 1 - pose.eyesClosed);
+  put('gazeX', pose.gaze.x);
+  put('gazeY', pose.gaze.y);
+  put('mouth', pose.mouth);
+  put('breath', pose.breath);
+  const eyes = new Set([paramOf(profile, 'eyeLOpen').id, paramOf(profile, 'eyeROpen').id]);
   // arms and shoulders, onto the model's own parameters
   const part = (ids: string[] | undefined, v: number) => {
     for (const id of ids ?? []) {
@@ -100,7 +144,7 @@ export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: stri
   const sums: Record<string, { vw: number; w: number }> = {};
   for (const [name, w] of Object.entries(pose.expressions)) {
     for (const [id, value] of Object.entries(profile.expressions[name] ?? {})) {
-      if (id === 'ParamEyeLOpen' || id === 'ParamEyeROpen') {
+      if (eyes.has(id) && set[id]) {
         set[id] = { value: set[id]!.value * (1 + (value - 1) * w), weight: 1 };
         continue;
       }

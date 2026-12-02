@@ -22,6 +22,21 @@ const pose = (p: Partial<Pose> = {}): Pose => ({
   ...p,
 });
 
+describe('the model parameters each part of the pose moves', () => {
+  it('are the profile\'s; Hiyori\'s written out are the standard ones, and another model can name its own', () => {
+    const p = pose({ head: { yaw: 10, pitch: 5, roll: 3 }, body: { yaw: 1, pitch: 2, roll: 4 }, mouth: 0.7, eyesClosed: 0.2, expressions: { happy: 1 } });
+    const bare = { ...profile, params: undefined };
+    expect(live2dParams(p, profile)).toEqual(live2dParams(p, bare));
+    const other = { ...profile, expressions: { happy: { EyeL: 0.6 } }, params: { headPitch: 'PARAM_ANGLE_Y', mouth: { id: 'MouthOpen', scale: 0.5 }, eyeLOpen: 'EyeL' } };
+    const o = live2dParams(p, other);
+    expect(o.add.PARAM_ANGLE_Y).toBe(5); // named plainly: no turning round
+    expect(o.add.ParamAngleY).toBeUndefined();
+    expect(o.set.MouthOpen).toEqual({ value: 0.35, weight: 1 });
+    // an expression's eye opening scales that model's own eye parameter
+    expect(o.set.EyeL!.value).toBeCloseTo(0.8 * 0.6, 9);
+  });
+});
+
 describe('soft limits', () => {
   it('a turn eases into the model limit instead of stopping flat at it', () => {
     const r = { min: -10, max: 10, def: 0 };

@@ -4,6 +4,26 @@
     "zoom": 1,
     "top": 0
   },
+  "params": {
+    "headYaw": "ParamAngleX",
+    "headPitch": {
+      "id": "ParamAngleY",
+      "scale": -1
+    },
+    "headRoll": "ParamAngleZ",
+    "bodyYaw": "ParamBodyAngleX",
+    "bodyPitch": {
+      "id": "ParamBodyAngleY",
+      "scale": -1
+    },
+    "bodyRoll": "ParamBodyAngleZ",
+    "eyeLOpen": "ParamEyeLOpen",
+    "eyeROpen": "ParamEyeROpen",
+    "gazeX": "ParamEyeBallX",
+    "gazeY": "ParamEyeBallY",
+    "mouth": "ParamMouthOpenY",
+    "breath": "ParamBreath"
+  },
   "expressions": {
     "neutral": {},
     "happy": {
