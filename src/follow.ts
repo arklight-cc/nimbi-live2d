@@ -26,10 +26,15 @@ export function between<T>(a: T, b: T, k: number): T {
   return b;
 }
 
-/** Poses as they came (each with when), and the pose for a moment, `delayMs` behind. */
+/**
+ * Poses with when the core sent each (its clock, ms since 1970: the same PC's clock as ours), and the pose for a
+ * moment, `delayMs` behind. By when they were sent, not when they came: two that come together (the page busy
+ * drawing) would otherwise jump. The core sends one about every 16 ms, now and then 32 (Windows' timer), so
+ * 40 ms behind always has the next one.
+ */
 export class PoseTrack {
   private readonly got: { t: number; pose: Pose }[] = [];
-  constructor(readonly delayMs = 30) {}
+  constructor(readonly delayMs = 40) {}
 
   push(pose: Pose, t: number): void {
     this.got.push({ t, pose });
@@ -63,7 +68,7 @@ export class PoseFollower {
   private delay = 500;
   private stopped = false;
 
-  constructor(private readonly o: { url: string; token: string; onStatus?: (s: FollowStatus, why?: string) => void; now?: () => number }) {}
+  constructor(private readonly o: { url: string; token: string; onStatus?: (s: FollowStatus, why?: string) => void }) {}
 
   start(): void {
     this.stopped = false;
@@ -79,14 +84,13 @@ export class PoseFollower {
   }
 
   private open() {
-    const now = this.o.now ?? (() => performance.now());
     this.o.onStatus?.('connecting');
     const ws = new WebSocket(this.o.url);
     this.ws = ws;
     let refused = false;
     ws.onopen = () => ws.send(JSON.stringify({ type: 'hello', version: 1, token: this.o.token }));
     ws.onmessage = (m) => {
-      let msg: { type?: string; name?: string; data?: unknown; message?: string };
+      let msg: { type?: string; name?: string; at?: number; data?: unknown; message?: string };
       try {
         msg = JSON.parse(String(m.data)) as typeof msg;
       } catch {
@@ -97,7 +101,7 @@ export class PoseFollower {
         ws.send(JSON.stringify({ type: 'subscribe', events: ['body.pose'] }));
         this.o.onStatus?.('connected');
       } else if (msg.type === 'event' && msg.name === 'body.pose' && msg.data && typeof msg.data === 'object') {
-        this.track.push(msg.data as Pose, now());
+        this.track.push(msg.data as Pose, typeof msg.at === 'number' ? msg.at : Date.now());
       } else if (msg.type === 'error' && /token|version/.test(msg.message ?? '')) {
         refused = true;
         this.o.onStatus?.('refused', msg.message);

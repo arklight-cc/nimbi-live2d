@@ -43,7 +43,8 @@ async function main() {
   follower.start();
   let last = performance.now();
   const frame = (t: number) => {
-    const pose = follower.track.at(t);
+    // by the clock the core stamps its poses with (this PC's)
+    const pose = follower.track.at(performance.timeOrigin + t);
     // the core gone: no voice any more, so the mouth closes; she stays as she was until it is back
     if (pose) engine.update(connected ? pose : { ...pose, mouth: 0, speaking: false, listening: false, thinking: false }, t - last);
     last = t;
