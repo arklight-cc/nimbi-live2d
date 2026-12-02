@@ -46,6 +46,12 @@ describe('soft limits', () => {
     expect(live2dParams(p9, profile, range, { curve: 'clamp' }).add.ParamBodyAngleZ).toBe(9);
     expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeCloseTo(soft(9, r, 0.6), 9);
     expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeLessThan(9);
+    // written out as a formula: the same
+    const written = { curve: 'min(x, 0.6 + 0.4*tanh(max(0, x-0.6)/0.4))' };
+    for (const v of [3, 7, 9, 14, -12]) {
+      const pv = pose({ body: { yaw: 0, pitch: 0, roll: v } });
+      expect(live2dParams(pv, profile, range, written).add.ParamBodyAngleZ).toBeCloseTo(live2dParams(pv, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ!, 9);
+    }
   });
 });
 
