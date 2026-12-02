@@ -22,7 +22,7 @@ async function main() {
   if (!res.ok) return say(`cannot read the settings (${settingsUrl.pathname}: ${res.status})`);
   const cfg = parseConfig(await res.json());
   if (cfg.engine !== 'live2d') return say(`these settings are for the ${cfg.engine} engine, not live2d`);
-  const engine = createLive2dEngine(document.getElementById('body') as HTMLCanvasElement, { url: new URL(`model/${profile.model}`, location.href).href, profile }, cfg.frame);
+  const engine = createLive2dEngine(document.getElementById('body') as HTMLCanvasElement, { url: new URL(`model/${profile.model}`, location.href).href, profile }, cfg.frame, cfg.softLimit);
   const status: Record<ClientStatus, string> = { connecting: 'connecting...', connected: '', refused: 'the window refused this token', closed: '' };
   const body = new Body(cfg, engine, { token, onStatus: (s, why) => say(s === 'refused' && why ? `refused: ${why}` : status[s]) });
   await body.start();

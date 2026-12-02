@@ -53,18 +53,20 @@ export const soft = (v: number, r: ParamRange | null, knee = 0.6): number => {
   return Math.sign(v) * (k + (lim - k) * Math.tanh((a - k) / (lim - k)));
 };
 
-export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null): Live2dParams {
+/** softLimit: the body settings' share where turns start easing into the model's limits (left out: none). */
+export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null, softLimit?: number): Live2dParams {
+  const turn = (v: number, id: string) => (softLimit === undefined ? v : soft(v, range(id), softLimit));
   const add: Record<string, number> = {
     // AngleX: to her left is positive (on screen right); AngleY: up is positive; AngleZ and BodyAngleZ: to her
     // left (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30: they were the
     // wrong way round, so the head and body tilted against the whole avatar)
-    // (each eased into the model's limit, not stopped flat at it)
-    ParamAngleX: soft(pose.head.yaw, range('ParamAngleX')),
-    ParamAngleY: soft(-pose.head.pitch, range('ParamAngleY')),
-    ParamAngleZ: soft(pose.head.roll, range('ParamAngleZ')),
-    ParamBodyAngleX: soft(pose.body.yaw, range('ParamBodyAngleX')),
-    ParamBodyAngleY: soft(-pose.body.pitch, range('ParamBodyAngleY')),
-    ParamBodyAngleZ: soft(pose.body.roll, range('ParamBodyAngleZ')),
+    // (eased into the model's limit when the settings ask, not stopped flat at it)
+    ParamAngleX: turn(pose.head.yaw, 'ParamAngleX'),
+    ParamAngleY: turn(-pose.head.pitch, 'ParamAngleY'),
+    ParamAngleZ: turn(pose.head.roll, 'ParamAngleZ'),
+    ParamBodyAngleX: turn(pose.body.yaw, 'ParamBodyAngleX'),
+    ParamBodyAngleY: turn(-pose.body.pitch, 'ParamBodyAngleY'),
+    ParamBodyAngleZ: turn(pose.body.roll, 'ParamBodyAngleZ'),
   };
   const set: Live2dParams['set'] = {
     ParamEyeLOpen: { value: 1 - pose.eyesClosed, weight: 1 },

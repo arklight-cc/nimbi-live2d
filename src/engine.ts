@@ -14,8 +14,8 @@ export interface BuiltInModel {
   profile: ModelProfile;
 }
 
-/** frame: the body's settings' framing, over the profile's. */
-export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }): Engine & Required<Pick<Engine, 'hit'>> {
+/** frame: the body's settings' framing, over the profile's; softLimit: theirs too (see live2dParams). */
+export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }, softLimit?: number): Engine & Required<Pick<Engine, 'hit'>> {
   // pixi-live2d-display finds PIXI's ticker on window
   (globalThis as unknown as { PIXI: typeof PIXI }).PIXI = PIXI;
   Live2DModel.registerTicker(PIXI.Ticker);
@@ -80,7 +80,7 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
       drawables = { count: () => im.getDrawableIDs().length, bounds: (i) => im.getDrawableBounds(i), opacity: (i) => im.coreModel.getDrawableOpacity(i) };
       internal.on('beforeModelUpdate', () => {
         if (!pose) return;
-        const p = live2dParams(pose, builtIn.profile, range);
+        const p = live2dParams(pose, builtIn.profile, range, softLimit);
         for (const [id, v] of Object.entries(p.add)) internal.coreModel.addParameterValueById(id, v);
         for (const [id, s] of Object.entries(p.set)) internal.coreModel.setParameterValueById(id, s.value, s.weight);
         m.visible = p.visible;

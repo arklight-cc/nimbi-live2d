@@ -37,6 +37,15 @@ describe('soft limits', () => {
     expect(vs.slice(1).every((v, i) => v > vs[i]!)).toBe(true);
     expect(soft(50, null)).toBe(50);
   });
+
+  it('only when the settings ask (softLimit), so older settings move as they did', () => {
+    const r: ParamRange = { min: -10, max: 10, def: 0 };
+    const range = (id: string) => (id === 'ParamBodyAngleZ' ? r : null);
+    const p9 = pose({ body: { yaw: 0, pitch: 0, roll: 9 } });
+    expect(live2dParams(p9, profile, range).add.ParamBodyAngleZ).toBe(9);
+    expect(live2dParams(p9, profile, range, 0.6).add.ParamBodyAngleZ).toBeCloseTo(soft(9, r, 0.6), 9);
+    expect(live2dParams(p9, profile, range, 0.6).add.ParamBodyAngleZ).toBeLessThan(9);
+  });
 });
 
 describe('a pose as Live2D parameters', () => {
