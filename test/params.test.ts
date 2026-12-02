@@ -43,8 +43,9 @@ describe('soft limits', () => {
     const range = (id: string) => (id === 'ParamBodyAngleZ' ? r : null);
     const p9 = pose({ body: { yaw: 0, pitch: 0, roll: 9 } });
     expect(live2dParams(p9, profile, range).add.ParamBodyAngleZ).toBe(9);
-    expect(live2dParams(p9, profile, range, 0.6).add.ParamBodyAngleZ).toBeCloseTo(soft(9, r, 0.6), 9);
-    expect(live2dParams(p9, profile, range, 0.6).add.ParamBodyAngleZ).toBeLessThan(9);
+    expect(live2dParams(p9, profile, range, { curve: 'clamp' }).add.ParamBodyAngleZ).toBe(9);
+    expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeCloseTo(soft(9, r, 0.6), 9);
+    expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeLessThan(9);
   });
 });
 

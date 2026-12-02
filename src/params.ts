@@ -6,7 +6,7 @@
  * Expressions are the model profile's: each name is a set of parameter values (a model without .exp3 files
  * still gets faces), weighted by the pose.
  */
-import type { Pose } from '@arklight/nimbi-body';
+import type { Pose, SoftLimit } from '@arklight/nimbi-body';
 
 /** What goes with the built-in model: its file, idle motion group, framing, and expressions as parameter sets. */
 export interface ModelProfile {
@@ -53,9 +53,9 @@ export const soft = (v: number, r: ParamRange | null, knee = 0.6): number => {
   return Math.sign(v) * (k + (lim - k) * Math.tanh((a - k) / (lim - k)));
 };
 
-/** softLimit: the body settings' share where turns start easing into the model's limits (left out: none). */
-export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null, softLimit?: number): Live2dParams {
-  const turn = (v: number, id: string) => (softLimit === undefined ? v : soft(v, range(id), softLimit));
+/** softLimit: the body settings' way turns meet the model's limits (left out or "clamp": the model stops them flat). */
+export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null, softLimit?: SoftLimit): Live2dParams {
+  const turn = (v: number, id: string) => (softLimit?.curve === 'tanh' ? soft(v, range(id), softLimit.from) : v);
   const add: Record<string, number> = {
     // AngleX: to her left is positive (on screen right); AngleY: up is positive; AngleZ and BodyAngleZ: to her
     // left (clockwise on screen) is positive, as the whole avatar's roll (measured off screen 2026-11-30: they were the

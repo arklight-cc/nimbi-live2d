@@ -97,5 +97,8 @@
       }
     }
   },
-  "softLimit": 0.6
+  "softLimit": {
+    "curve": "tanh",
+    "from": 0.6
+  }
 }
