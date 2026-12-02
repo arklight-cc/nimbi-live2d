@@ -93,7 +93,8 @@
         "body": 1.45
       },
       "follow": {
-        "yaw": 0.95
+        "yaw": 0.95,
+        "pitch": 0.45
       },
       "pitchSmoothSec": 0.08,
       "curves": {
@@ -106,7 +107,20 @@
         "follow": "spring",
         "accent": "sin2",
         "drift": "noise"
+      },
+      "nod": {
+        "reach": 8,
+        "reachSpread": 0.7,
+        "sec": 0.22,
+        "secSpread": 0.65,
+        "link": 0.3,
+        "centre": 13,
+        "centreKeep": 0.4,
+        "pause": 0.1
       }
+    },
+    "accent": {
+      "nodDeg": 10
     }
   },
   "softLimit": {
