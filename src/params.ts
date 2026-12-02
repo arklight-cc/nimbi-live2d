@@ -6,7 +6,7 @@
  * Expressions are the model profile's: each name is a set of parameter values (a model without .exp3 files
  * still gets faces), weighted by the pose.
  */
-import { formula, type Pose, type SoftLimit } from '@arklight/nimbi-body';
+import type { Pose } from '@arklight/nimbi-body';
 
 /** What goes with the built-in model: its file, idle motion group, framing, and expressions as parameter sets. */
 export interface ModelProfile {
@@ -78,32 +78,9 @@ export interface Live2dParams {
 /** -1 to 1 onto a parameter's range: 0 its default, 1 its most, -1 its least. */
 export const onto = (v: number, r: ParamRange) => r.def + (v >= 0 ? v * (r.max - r.def) : v * (r.def - r.min));
 
-/**
- * Towards a turn's limit softly: as it is up to `knee` of the way, then easing into the limit (no flat stop where
- * the model would clamp it). Without a range, as it is.
- */
-export const soft = (v: number, r: ParamRange | null, knee = 0.6): number => {
-  if (!r) return v;
-  const lim = v >= 0 ? r.max - r.def : r.def - r.min;
-  const a = Math.abs(v);
-  if (lim <= 0 || a <= knee * lim) return v;
-  const k = knee * lim;
-  return Math.sign(v) * (k + (lim - k) * Math.tanh((a - k) / (lim - k)));
-};
-
-/** softLimit: the body settings' way turns meet the model's limits (left out or "clamp": the model stops them flat). */
-export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null, softLimit?: SoftLimit): Live2dParams {
-  const turn = (v: number, id: string) => {
-    if (!softLimit || softLimit.curve === 'clamp') return v;
-    if (softLimit.curve === 'tanh' && 'from' in softLimit) return soft(v, range(id), softLimit.from);
-    // a formula of how far of the way to the limit
-    const r = range(id);
-    if (!r) return v;
-    const lim = v >= 0 ? r.max - r.def : r.def - r.min;
-    if (lim <= 0) return v;
-    return Math.sign(v) * lim * formula(softLimit.curve)(Math.abs(v) / lim);
-  };
-  // the turns, onto the profile's parameters (eased into the model's limit when the settings ask)
+/** The pose as the model's parameters (the turns already eased into her limits by nimbi-body). */
+export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: string) => ParamRange | null = () => null): Live2dParams {
+  // the turns, onto the profile's parameters
   const add: Record<string, number> = {};
   const turns: [PoseChannel, number][] = [
     ['headYaw', pose.head.yaw],
@@ -115,7 +92,7 @@ export function live2dParams(pose: Pose, profile: ModelProfile, range: (id: stri
   ];
   for (const [ch, v] of turns) {
     const p = paramOf(profile, ch);
-    add[p.id] = turn(p.scale * v, p.id);
+    add[p.id] = p.scale * v;
   }
   const set: Live2dParams['set'] = {};
   const put = (ch: PoseChannel, v: number) => {

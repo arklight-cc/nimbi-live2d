@@ -1,7 +1,7 @@
 import type { Pose } from '@arklight/nimbi-body';
 import { describe, expect, it } from 'vitest';
 import profile from '../profiles/hiyori.json';
-import { checkBuiltIn, soft, live2dParams, onto, type ParamRange } from '../src/params.ts';
+import { checkBuiltIn, live2dParams, onto, type ParamRange } from '../src/params.ts';
 
 const pose = (p: Partial<Pose> = {}): Pose => ({
   mouth: 0,
@@ -34,39 +34,6 @@ describe('the model parameters each part of the pose moves', () => {
     expect(o.set.MouthOpen).toEqual({ value: 0.35, weight: 1 });
     // an expression's eye opening scales that model's own eye parameter
     expect(o.set.EyeL!.value).toBeCloseTo(0.8 * 0.6, 9);
-  });
-});
-
-describe('soft limits', () => {
-  it('a turn eases into the model limit instead of stopping flat at it', () => {
-    const r = { min: -10, max: 10, def: 0 };
-    expect(soft(4, r)).toBe(4); // well inside: as it is
-    expect(soft(-6, r)).toBe(-6);
-    expect(soft(9, r)).toBeGreaterThan(8);
-    expect(soft(9, r)).toBeLessThan(9);
-    expect(soft(30, r)).toBeLessThan(10);
-    expect(soft(30, r)).toBeGreaterThan(9.9);
-    expect(soft(-30, r)).toBeGreaterThan(-10);
-    // always rising: no flat part
-    const vs = Array.from({ length: 200 }, (_, i) => soft(i * 0.1, r));
-    expect(vs.slice(1).every((v, i) => v > vs[i]!)).toBe(true);
-    expect(soft(50, null)).toBe(50);
-  });
-
-  it('only when the settings ask (softLimit), so older settings move as they did', () => {
-    const r: ParamRange = { min: -10, max: 10, def: 0 };
-    const range = (id: string) => (id === 'ParamBodyAngleZ' ? r : null);
-    const p9 = pose({ body: { yaw: 0, pitch: 0, roll: 9 } });
-    expect(live2dParams(p9, profile, range).add.ParamBodyAngleZ).toBe(9);
-    expect(live2dParams(p9, profile, range, { curve: 'clamp' }).add.ParamBodyAngleZ).toBe(9);
-    expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeCloseTo(soft(9, r, 0.6), 9);
-    expect(live2dParams(p9, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ).toBeLessThan(9);
-    // written out as a formula: the same
-    const written = { curve: 'min(x, 0.6 + 0.4*tanh(max(0, x-0.6)/0.4))' };
-    for (const v of [3, 7, 9, 14, -12]) {
-      const pv = pose({ body: { yaw: 0, pitch: 0, roll: v } });
-      expect(live2dParams(pv, profile, range, written).add.ParamBodyAngleZ).toBeCloseTo(live2dParams(pv, profile, range, { curve: 'tanh', from: 0.6 }).add.ParamBodyAngleZ!, 9);
-    }
   });
 });
 

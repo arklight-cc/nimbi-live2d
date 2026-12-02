@@ -3,7 +3,7 @@
  * repository) through pixi-live2d-display (MIT), showing one built-in model and no other. The pose moves her
  * every frame (src/params.ts); the model's own idle motions only when its profile names them.
  */
-import type { Engine, Pose, SoftLimit } from '@arklight/nimbi-body';
+import type { Engine, Pose } from '@arklight/nimbi-body';
 import * as PIXI from 'pixi.js';
 import { Live2DModel } from 'pixi-live2d-display/cubism4';
 import { checkBuiltIn, live2dParams, type ModelProfile, type ParamRange } from './params.ts';
@@ -14,8 +14,8 @@ export interface BuiltInModel {
   profile: ModelProfile;
 }
 
-/** frame: the body's settings' framing, over the profile's; softLimit: theirs too (see live2dParams). */
-export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }, softLimit?: SoftLimit): Engine & Required<Pick<Engine, 'hit'>> {
+/** frame: the body's settings' framing, over the profile's. */
+export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInModel, frame?: { zoom?: number; top?: number }): Engine & Required<Pick<Engine, 'hit'>> {
   // pixi-live2d-display finds PIXI's ticker on window
   (globalThis as unknown as { PIXI: typeof PIXI }).PIXI = PIXI;
   Live2DModel.registerTicker(PIXI.Ticker);
@@ -80,7 +80,7 @@ export function createLive2dEngine(canvas: HTMLCanvasElement, builtIn: BuiltInMo
       drawables = { count: () => im.getDrawableIDs().length, bounds: (i) => im.getDrawableBounds(i), opacity: (i) => im.coreModel.getDrawableOpacity(i) };
       internal.on('beforeModelUpdate', () => {
         if (!pose) return;
-        const p = live2dParams(pose, builtIn.profile, range, softLimit);
+        const p = live2dParams(pose, builtIn.profile, range);
         for (const [id, v] of Object.entries(p.add)) internal.coreModel.addParameterValueById(id, v);
         for (const [id, s] of Object.entries(p.set)) internal.coreModel.setParameterValueById(id, s.value, s.weight);
         m.visible = p.visible;
