@@ -9,13 +9,15 @@
     "node": ">=22"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./fetch": "./scripts/fetch.mjs"
   },
   "scripts": {
     "prepare": "git config core.hooksPath .githooks",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "build": "node scripts/build.mjs",
+    "build:page": "node scripts/build.mjs --page-only",
     "page": "node scripts/build.mjs && node scripts/serve.mjs",
     "check:private": "node scripts/check-private.mjs"
   },

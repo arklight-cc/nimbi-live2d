@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-page/
 *.tsbuildinfo
 
 # Secrets and private data: never commit (docs/DESIGN.md §1.2)
