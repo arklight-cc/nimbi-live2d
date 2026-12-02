@@ -124,6 +124,18 @@
         "whole": 0.4,
         "body": 1
       },
+      "pitchSmoothSec": 0.08,
+      "curves": {
+        "path": "minjerk",
+        "settle": "minjerk",
+        "corner": "spring",
+        "reach": "lognormal",
+        "length": "lognormal",
+        "hold": "exponential",
+        "follow": "spring",
+        "accent": "sin2",
+        "drift": "noise"
+      },
       "quiet": {
         "size": 0.78,
         "slow": 1.15

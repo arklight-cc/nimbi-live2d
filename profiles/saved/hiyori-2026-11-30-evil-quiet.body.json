@@ -110,7 +110,8 @@
       "settleSec": 0.3,
       "follow": {
         "sec": 0.15,
-        "yaw": 0.3
+        "yaw": 0.3,
+        "wholeSec": 0.15
       },
       "drift": {
         "deg": 1.5,
@@ -122,6 +123,18 @@
       "leanTo": {
         "whole": 0,
         "body": 1
+      },
+      "pitchSmoothSec": 0.08,
+      "curves": {
+        "path": "minjerk",
+        "settle": "minjerk",
+        "corner": "spring",
+        "reach": "lognormal",
+        "length": "lognormal",
+        "hold": "exponential",
+        "follow": "spring",
+        "accent": "sin2",
+        "drift": "noise"
       },
       "quiet": {
         "size": 0.78,

@@ -106,12 +106,35 @@
       },
       "cornerSec": 0.15,
       "ease": 0.8,
+      "overshoot": 0,
+      "settleSec": 0.3,
+      "follow": {
+        "sec": 0,
+        "yaw": 0,
+        "wholeSec": 0.15
+      },
+      "drift": {
+        "deg": 0,
+        "sec": 25
+      },
       "turnWithLean": -0.5,
       "tiltWithLean": 1,
       "slideWithLean": 0.003,
       "leanTo": {
         "whole": 0,
         "body": 1
+      },
+      "pitchSmoothSec": 0,
+      "curves": {
+        "path": "minjerk",
+        "settle": "minjerk",
+        "corner": "spring",
+        "reach": "lognormal",
+        "length": "lognormal",
+        "hold": "exponential",
+        "follow": "spring",
+        "accent": "sin2",
+        "drift": "noise"
       },
       "quiet": {
         "size": 0.93,
@@ -120,16 +143,6 @@
       "asleep": {
         "size": 0.3,
         "slow": 1.5
-      },
-      "overshoot": 0,
-      "settleSec": 0.3,
-      "follow": {
-        "sec": 0,
-        "yaw": 0
-      },
-      "drift": {
-        "deg": 0,
-        "sec": 25
       }
     },
     "gaze": {
@@ -157,6 +170,8 @@
     },
     "drowsyHeadDown": 15,
     "asleepHeadDown": 30,
+    "quietHeadDown": 5,
+    "quietAfterMs": 800,
     "arms": {
       "drift": 0.3,
       "everySec": 5,
@@ -172,6 +187,12 @@
     "shoulders": {
       "breath": 0.12,
       "beat": 0.35
+    },
+    "accent": {
+      "chance": 0,
+      "nodDeg": 2.5,
+      "ms": 350,
+      "minGapMs": 600
     },
     "whole": {
       "pivot": 1,
@@ -203,12 +224,6 @@
         "headDown": 3,
         "lively": 0.8
       }
-    },
-    "accent": {
-      "chance": 0,
-      "nodDeg": 2.5,
-      "ms": 350,
-      "minGapMs": 600
     }
   }
 }
