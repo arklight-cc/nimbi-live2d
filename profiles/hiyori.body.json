@@ -84,6 +84,13 @@
       "headWidth": 0.136
     },
     "swing": {
+      "quiet": {
+        "size": 0.78,
+        "slow": 1.15,
+        "byAxis": {
+          "neck": 1.25
+        }
+      },
       "lean": {
         "reach": 2.9,
         "centre": 2.5
