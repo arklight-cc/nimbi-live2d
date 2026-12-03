@@ -18,6 +18,8 @@ Live2D's files are never in this repository. `scripts/fetch.mjs` fetches them in
 `profiles/hiyori.body.json` is the body's settings for her (feelings to her faces, and how she moves: larger
 than the defaults, since Live2D's angles are not degrees of a real neck). `profiles/hiyori.json` is ours too: the model's file, its idle group, the framing, and its expressions as
 parameter sets (`happy`, `smug`, `angry`, `sad`, `surprised`, `shy`).
+`profiles/hiyori-evil.body.json` is a second one to compare: she bends from the waist only (her whole
+avatar does not turn), and while quiet she now and then glances aside, her head well over to a side for a moment.
 
 ## Trying it
 
