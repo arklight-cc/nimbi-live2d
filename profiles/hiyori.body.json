@@ -23,7 +23,7 @@
   "motion": {
     "gaze": {
       "saccade": 0.12,
-      "quietSaccade": 0.4,
+      "quietSaccade": 0.6,
       "saccadeEverySec": [
         0.4,
         2
@@ -96,6 +96,10 @@
       "lean": {
         "reach": 2.9,
         "centre": 2.5
+      },
+      "turn": {
+        "reach": 3.3,
+        "centre": 14
       },
       "leanTo": {
         "whole": 0.4,
