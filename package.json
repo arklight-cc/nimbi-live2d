@@ -23,14 +23,11 @@
   },
   "dependencies": {
     "@arklight/nimbi-body": "link:../nimbi-body",
-    "@pixiv/three-vrm": "^3.6.0",
     "pixi-live2d-display": "0.4.0",
-    "pixi.js": "6.5.10",
-    "three": "^0.176.0"
+    "pixi.js": "6.5.10"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
-    "@types/three": "^0.176.0",
     "esbuild": "^0.25",
     "tsx": "^4.19.0",
     "typescript": "^5.6.0",
