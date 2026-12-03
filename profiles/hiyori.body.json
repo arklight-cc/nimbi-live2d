@@ -23,6 +23,7 @@
   "motion": {
     "gaze": {
       "saccade": 0.12,
+      "quietSaccade": 0.4,
       "saccadeEverySec": [
         0.4,
         2
