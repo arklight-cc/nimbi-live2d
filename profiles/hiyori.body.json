@@ -106,7 +106,7 @@
         "body": 1.45
       },
       "follow": {
-        "yaw": 0.95,
+        "yaw": 0.3,
         "pitch": 0.45
       },
       "pitchSmoothSec": 0.08,
