@@ -102,6 +102,11 @@
         "reach": 3.3,
         "centre": 14
       },
+      "withTurn": {
+        "tilt": -0.45,
+        "nod": 0.3,
+        "nodLeadSec": 0.33
+      },
       "leanTo": {
         "whole": 0.4,
         "body": 1.45
