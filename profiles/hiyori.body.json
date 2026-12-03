@@ -23,7 +23,8 @@
   "motion": {
     "gaze": {
       "saccade": 0.12,
-      "quietSaccade": 0.6,
+      "quietSaccade": 1,
+      "centreBias": 2,
       "saccadeEverySec": [
         0.4,
         2
