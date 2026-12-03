@@ -27,7 +27,8 @@
         0.4,
         2
       ],
-      "contact": 0.8
+      "contact": 0.8,
+      "quietContact": 0.4
     },
     "listening": {
       "tilt": 12
