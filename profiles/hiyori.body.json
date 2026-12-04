@@ -109,7 +109,7 @@
       },
       "leanTo": {
         "whole": 0.75,
-        "body": 1.45
+        "body": 3.0
       },
       "follow": {
         "yaw": 0.3,
