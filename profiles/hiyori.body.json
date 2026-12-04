@@ -108,7 +108,7 @@
         "nodLeadSec": 0.33
       },
       "leanTo": {
-        "whole": 1.2,
+        "whole": 0.75,
         "body": 1.45
       },
       "follow": {
