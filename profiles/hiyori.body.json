@@ -32,6 +32,23 @@
       "contact": 0.8,
       "quietContact": 0.4
     },
+    "snap": {
+      "everySec": [
+        2,
+        4
+      ],
+      "deg": [
+        10,
+        20
+      ],
+      "turnSec": 0.25,
+      "holdSec": [
+        1,
+        1.5
+      ],
+      "contact": 0.15,
+      "calm": 0.5
+    },
     "listening": {
       "tilt": 12
     },
