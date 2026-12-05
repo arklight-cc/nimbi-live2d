@@ -1,0 +1,305 @@
+{
+  "engine": "live2d",
+  "model": "built-in",
+  "neutral": "neutral",
+  "feelings": {
+    "smug": {
+      "expression": "smug"
+    },
+    "happy": {
+      "expression": "happy"
+    },
+    "deflated": {
+      "expression": "sad"
+    },
+    "sorry": {
+      "expression": "sad",
+      "weight": 0.8
+    },
+    "sulky": {
+      "expression": "angry"
+    }
+  },
+  "motion": {
+    "feelingFadeMs": 300,
+    "mouth": {
+      "gain": 4,
+      "attackMs": 40,
+      "releaseMs": 120
+    },
+    "blink": {
+      "everySec": [
+        2,
+        6
+      ],
+      "closeMs": 60,
+      "holdMs": 40,
+      "openMs": 100,
+      "withTurn": 0.5,
+      "turnDeg": 5
+    },
+    "breath": {
+      "perMinute": 15,
+      "asleepPerMinute": 10
+    },
+    "drowsyLids": 0.5,
+    "swing": {
+      "lean": {
+        "reach": 2.9,
+        "reachSpread": 0.6,
+        "sec": 0.4,
+        "secSpread": 0.9,
+        "link": 0.6,
+        "centre": 2.5,
+        "centreKeep": 0.2,
+        "pause": 0.22
+      },
+      "neck": {
+        "reach": 2.7,
+        "reachSpread": 0.65,
+        "sec": 0.32,
+        "secSpread": 0.9,
+        "link": 0.6,
+        "centre": 3.1,
+        "centreKeep": 0.5,
+        "pause": 0.16
+      },
+      "turn": {
+        "reach": 3.3,
+        "reachSpread": 0.7,
+        "sec": 0.24,
+        "secSpread": 0.6,
+        "link": 0.7,
+        "centre": 14,
+        "centreKeep": 0.6,
+        "pause": 0.12
+      },
+      "nod": {
+        "reach": 8,
+        "reachSpread": 0.7,
+        "sec": 0.22,
+        "secSpread": 0.65,
+        "link": 0.3,
+        "centre": 13,
+        "centreKeep": 0.4,
+        "pause": 0.1
+      },
+      "bob": {
+        "reach": 0.025,
+        "reachSpread": 0.5,
+        "sec": 0.9,
+        "secSpread": 0.5,
+        "link": 0.4,
+        "centre": 0.015,
+        "centreKeep": 0.3,
+        "pause": 0.3
+      },
+      "sway": {
+        "reach": 0,
+        "reachSpread": 0.6,
+        "sec": 0.42,
+        "secSpread": 0.9,
+        "link": 0.5,
+        "centre": 0,
+        "centreKeep": 0,
+        "pause": 0.2
+      },
+      "cornerSec": 0.15,
+      "ease": 0.8,
+      "overshoot": 0.08,
+      "settleSec": 0.3,
+      "follow": {
+        "sec": 0.15,
+        "yaw": 0.3,
+        "wholeSec": 0.15,
+        "pitch": 0.45
+      },
+      "drift": {
+        "deg": 1.5,
+        "sec": 25
+      },
+      "turnWithLean": -0.5,
+      "tiltWithLean": 1,
+      "slideWithLean": 0.003,
+      "leanTo": {
+        "whole": 0.75,
+        "body": 3
+      },
+      "pitchSmoothSec": 0.08,
+      "curves": {
+        "path": "minjerk",
+        "settle": "minjerk",
+        "corner": "spring",
+        "reach": "lognormal",
+        "length": "lognormal",
+        "hold": "exponential",
+        "follow": "spring",
+        "accent": "sin2",
+        "drift": "noise"
+      },
+      "quiet": {
+        "size": 0.78,
+        "slow": 1.15,
+        "byAxis": {
+          "neck": 1.25
+        }
+      },
+      "asleep": {
+        "size": 0.3,
+        "slow": 1.5
+      },
+      "withTurn": {
+        "tilt": -0.45,
+        "nod": 0.3,
+        "nodLeadSec": 0.33
+      }
+    },
+    "gaze": {
+      "saccadeEverySec": [
+        0.4,
+        2
+      ],
+      "saccade": 0.12,
+      "lookAwayThinking": 0.6,
+      "away": 0.5,
+      "contact": 0.8,
+      "contactDeg": 30,
+      "quietSaccade": 1,
+      "centreBias": 2,
+      "quietContact": 0,
+      "quietGlance": {
+        "centre": 0.4,
+        "upDown": 0.5,
+        "awaySec": [
+          1,
+          2.5
+        ],
+        "centreSec": [
+          1.5,
+          4
+        ],
+        "awayFrom": 0.4
+      }
+    },
+    "snap": {
+      "everySec": [
+        2,
+        4
+      ],
+      "deg": [
+        10,
+        20
+      ],
+      "turnSec": 0.35,
+      "holdSec": [
+        1,
+        1.5
+      ],
+      "contact": 0.15,
+      "calm": 0.5
+    },
+    "listening": {
+      "nodChance": 0.6,
+      "nodEverySec": [
+        2,
+        5
+      ],
+      "tilt": 12
+    },
+    "nod": {
+      "deg": 20,
+      "ms": 450
+    },
+    "drowsyHeadDown": 15,
+    "asleepHeadDown": 30,
+    "quietHeadDown": 5,
+    "quietAfterMs": 800,
+    "arms": {
+      "drift": 0.3,
+      "everySec": 5,
+      "beat": 0.4,
+      "decayMs": 600,
+      "chance": 0.35,
+      "minGapMs": 900,
+      "spring": {
+        "hz": 1,
+        "damping": 0.85
+      }
+    },
+    "shoulders": {
+      "breath": 0.12,
+      "beat": 0.35
+    },
+    "accent": {
+      "chance": 0.5,
+      "nodDeg": 10,
+      "ms": 350,
+      "minGapMs": 600
+    },
+    "whole": {
+      "pivot": 1,
+      "headWidth": 0.136
+    },
+    "byFeeling": {
+      "happy": {
+        "sway": 1.4,
+        "lively": 1.4,
+        "tempo": 1.3
+      },
+      "smug": {
+        "tilt": 5,
+        "lively": 1.2
+      },
+      "deflated": {
+        "headDown": 10,
+        "sway": 0.6,
+        "lively": 0.6,
+        "tempo": 0.8
+      },
+      "sorry": {
+        "headDown": 7,
+        "lively": 0.7
+      },
+      "sulky": {
+        "turn": -14,
+        "tilt": -5,
+        "headDown": 3,
+        "lively": 0.8
+      }
+    }
+  },
+  "softLimit": {
+    "curve": "tanh",
+    "from": 0.6
+  },
+  "limits": {
+    "head": {
+      "yaw": [
+        -30,
+        30
+      ],
+      "pitch": [
+        -30,
+        30
+      ],
+      "roll": [
+        -30,
+        30
+      ]
+    },
+    "body": {
+      "yaw": [
+        -10,
+        10
+      ],
+      "pitch": [
+        -10,
+        10
+      ],
+      "roll": [
+        -10,
+        10
+      ]
+    }
+  }
+}
