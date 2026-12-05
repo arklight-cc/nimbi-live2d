@@ -30,7 +30,15 @@
         2
       ],
       "contact": 0.8,
-      "quietContact": 0.4
+      "quietContact": 0.4,
+      "quietGlance": {
+        "centre": 0.6,
+        "upDown": 0.5,
+        "awaySec": [
+          0.4,
+          1.2
+        ]
+      }
     },
     "snap": {
       "everySec": [
