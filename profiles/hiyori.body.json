@@ -174,7 +174,10 @@
   },
   "softLimit": {
     "curve": "tanh",
-    "from": 0.6
+    "from": 0.6,
+    "fromFor": {
+      "body.yaw": 0.5
+    }
   },
   "limits": {
     "head": {
