@@ -43,6 +43,19 @@
           4
         ],
         "awayFrom": 0.4
+      },
+      "talkGlance": {
+        "centre": 0.7,
+        "upDown": 0.5,
+        "awaySec": [
+          0.5,
+          1.5
+        ],
+        "centreSec": [
+          2,
+          4
+        ],
+        "awayFrom": 0.4
       }
     },
     "snap": {
@@ -105,7 +118,7 @@
       "chance": 0.35,
       "minGapMs": 900,
       "spring": {
-        "hz": 1.0,
+        "hz": 1,
         "damping": 0.85
       }
     },
@@ -139,7 +152,7 @@
       },
       "leanTo": {
         "whole": 0.75,
-        "body": 3.0
+        "body": 3
       },
       "follow": {
         "yaw": 0.3,
