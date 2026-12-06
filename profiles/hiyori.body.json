@@ -45,7 +45,7 @@
         "awayFrom": 0.4
       },
       "talkGlance": {
-        "centre": 0.7,
+        "centre": 0.5,
         "upDown": 0.5,
         "awaySec": [
           0.5,
