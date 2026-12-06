@@ -27,10 +27,10 @@
   "expressions": {
     "neutral": {},
     "happy": {
-      "ParamEyeLOpen": 0.6,
-      "ParamEyeROpen": 0.6,
-      "ParamEyeLSmile": 1,
-      "ParamEyeRSmile": 1,
+      "ParamEyeLOpen": 0.9,
+      "ParamEyeROpen": 0.9,
+      "ParamEyeLSmile": 0.4,
+      "ParamEyeRSmile": 0.4,
       "ParamMouthForm": 1,
       "ParamCheek": 0.6,
       "ParamBrowLY": 0.4,
